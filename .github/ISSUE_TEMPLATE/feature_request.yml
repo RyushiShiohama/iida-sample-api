@@ -1,0 +1,93 @@
+name: Feature Request
+description: Request a new feature following the AI-driven workflow
+title: "[Feature]: "
+labels: ["enhancement", "needs-research"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## AI-Driven Development Workflow
+        This issue template follows our AI-driven workflow: **Research → Plan → Implement → Validate**
+
+        Please fill in all required fields to enable effective AI-assisted development.
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What is the primary objective of this feature? What problem does it solve?
+      placeholder: |
+        Example: Enable users to export their data in CSV format so they can analyze it externally.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-outcome
+    attributes:
+      label: Expected Outcome
+      description: What should be true when this feature is complete? How will we verify success?
+      placeholder: |
+        Example:
+        - Users can click "Export CSV" button on the dashboard
+        - CSV file downloads with all user data
+        - File contains headers and properly formatted data
+    validations:
+      required: true
+
+  - type: textarea
+    id: background
+    attributes:
+      label: Background / Why
+      description: Why is this feature needed? What context is important to understand?
+      placeholder: |
+        Example: Users have requested data export capability in feedback surveys. Currently there's no way to get data out of the system for external analysis.
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope-hint
+    attributes:
+      label: Scope Hint
+      description: What areas of the codebase might be affected? Any specific files, components, or patterns to investigate?
+      placeholder: |
+        Example:
+        - Controllers: UsersController, DashboardController
+        - Models: User, Export
+        - Services: Check existing export patterns
+        - Tests: Add export endpoint tests
+    validations:
+      required: false
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance Criteria
+      description: Specific, testable criteria that must be met for this feature to be considered complete.
+      placeholder: |
+        - [ ] CSV export endpoint exists at GET /api/v1/exports/csv
+        - [ ] Exported file includes all required fields
+        - [ ] Export is rate-limited to prevent abuse
+        - [ ] Unit and integration tests pass
+    validations:
+      required: false
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      description: How urgent is this feature?
+      options:
+        - Low
+        - Medium
+        - High
+        - Critical
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Additional Context
+      description: Any other information, mockups, or references that might be helpful.
+    validations:
+      required: false

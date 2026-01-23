@@ -1,0 +1,114 @@
+name: Bug Report
+description: Report a bug following the AI-driven workflow
+title: "[Bug]: "
+labels: ["bug", "needs-research"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## AI-Driven Development Workflow
+        This issue template follows our AI-driven workflow: **Research → Plan → Implement → Validate**
+
+        Please provide detailed information to help with debugging and resolution.
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should be fixed? What is the desired correct behavior?
+      placeholder: |
+        Example: Fix the login endpoint to correctly validate user credentials and return appropriate error messages.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-outcome
+    attributes:
+      label: Expected Outcome
+      description: What should happen when this bug is fixed? How will we verify the fix?
+      placeholder: |
+        Example:
+        - Login with valid credentials succeeds with 200 response
+        - Login with invalid credentials returns 401 with clear error message
+        - All existing login tests pass
+    validations:
+      required: true
+
+  - type: textarea
+    id: current-behavior
+    attributes:
+      label: Current Behavior
+      description: What is currently happening? Include error messages, logs, or unexpected output.
+      placeholder: |
+        Example: Login endpoint returns 500 Internal Server Error when user provides invalid password instead of 401 Unauthorized.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps-to-reproduce
+    attributes:
+      label: Steps to Reproduce
+      description: Detailed steps to reproduce the bug.
+      placeholder: |
+        1. Send POST request to /api/v1/login
+        2. Include body: { "email": "user@example.com", "password": "wrong_password" }
+        3. Observe 500 error response
+    validations:
+      required: true
+
+  - type: textarea
+    id: background
+    attributes:
+      label: Background / Why
+      description: Why is this bug a problem? What impact does it have?
+      placeholder: |
+        Example: This bug causes poor user experience and exposes internal error details. Users cannot understand why login failed.
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope-hint
+    attributes:
+      label: Scope Hint
+      description: Where in the codebase might this bug originate? Any suspicions about the cause?
+      placeholder: |
+        Example:
+        - Controllers: SessionsController#create
+        - Services: AuthenticationService
+        - Possible cause: Missing nil check on user lookup
+    validations:
+      required: false
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      description: How severe is this bug?
+      options:
+        - Low - Minor inconvenience
+        - Medium - Feature partially broken
+        - High - Feature completely broken
+        - Critical - System down or data loss
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Environment details where the bug was observed.
+      placeholder: |
+        - Rails version: 7.2.1
+        - Ruby version: 3.3.0
+        - OS: macOS 14.0
+        - Database: PostgreSQL 16
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Additional Context
+      description: Any other information, logs, screenshots, or references.
+    validations:
+      required: false
