@@ -52,6 +52,4 @@ test:
 #
 production:
   <<: *default
-  database: iida_sample_api_production
-  username: iida_sample_api
-  password: <%= ENV["IIDA_SAMPLE_API_DATABASE_PASSWORD"] %>
+  url: <%= ENV["DATABASE_URL"] %>
