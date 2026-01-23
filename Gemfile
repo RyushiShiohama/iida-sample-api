@@ -38,4 +38,7 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
+
+  # Pin minitest for Rails 7.2 compatibility
+  gem "minitest", "~> 5.25"
 end
