@@ -40,5 +40,5 @@ group :development, :test do
   gem "rubocop-rails-omakase", require: false
 
   # Pin minitest for Rails 7.2 compatibility
-  gem "minitest", "~> 5.25"
+  gem "minitest", "~> 6.0"
 end
